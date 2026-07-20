@@ -16,13 +16,13 @@ int main(void)
     for (int row = 1; row <= height; row++)
     {
         // 左側の空白
-        for (int space = 0; space < /* 空白の個数 */; space++)
+        for (int space = 0; space < height; space++)
         {
             printf(" ");
         }
 
         // 左側の#
-        for (int hash = 0; hash < /* #の個数 */; hash++)
+        for (int hash = 0; hash < height; hash++)
         {
             printf("#");
         }
@@ -31,7 +31,7 @@ int main(void)
         printf("  ");
 
         // 右側の#
-        for (int hash = 0; hash < /* #の個数 */; hash++)
+        for (int hash = 0; hash < height; hash++)
         {
             printf("#");
         }
