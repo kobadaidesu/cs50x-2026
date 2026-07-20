@@ -10,8 +10,7 @@ int main(void)
     {
         height = get_int("Height: ");
     }
-    while (height > 1 && height < 9);
-        return ;
+    while (height < 1 || height > 8);
 
     // 上から順番に各行を表示する
     for (int row = 1; row <= height; row++)
