@@ -30,7 +30,22 @@ int main(void)
         }
     }
 
-    printf("Letters: %i\n", letters);
-    printf("Words: %i\n", words);
-    printf("Sentences: %i\n", sentences);
+    float L = (float) letters / words * 100;
+    float S = (float) sentences / words * 100;
+
+    float index = 0.0588 * L - 0.296 * S - 15.8;
+    int grade = round(index);
+
+    if (grade < 1)
+    {
+        printf("Before Grade 1\n");
+    }
+    else if (grade >= 16)
+    {
+        printf("Grade 16+\n");
+    }
+    else
+    {
+        printf("Grade %i\n", grade);
+    }
 }
