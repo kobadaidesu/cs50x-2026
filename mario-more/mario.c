@@ -15,11 +15,11 @@ int main(void)
     // 上から順番に各行を表示する
     for (int row = 1; row <= height; row++)
     {
-        // 左側の空白
-        for (int space = 0; space < height; space--)
-        {
-            printf(" ");
-        }
+        // // 左側の空白
+        // for (int space = 0; space < row; space++)
+        // {
+        //     printf(" ");
+        // }
 
         // 左側の#
         for (int hash = 0; hash < row; hash++)
