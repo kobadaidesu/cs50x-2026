@@ -1,5 +1,5 @@
-#include <ctype.h>
 #include <cs50.h>
+#include <ctype.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -40,14 +40,21 @@ int main(int argc, string argv[])
             int position = character - 'A';
 
             // keyだけ移動し、26を超えたら先頭へ戻す
-            int encrypted_position = /* ここを計算 */;
+            int encrypted_position = (position + key) % 26;
 
             // 0〜25を大文字へ戻して表示
-            printf("%c", /* ここを変換 */);
+            printf("%c", encrypted_position + 'A');
         }
         else if (islower(character))
         {
-            // 小文字版を実装する
+            // 小文字を0〜25へ変換
+            int position = character - 'a';
+
+            // keyだけ移動し、26を超えたら先頭へ戻す
+            int encrypted_position = (position + key) % 26;
+
+            // 0〜25を小文字へ戻して表示
+            printf("%c", encrypted_position + 'a');
         }
         else
         {
