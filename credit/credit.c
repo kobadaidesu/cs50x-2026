@@ -1,6 +1,6 @@
 #include <cs50.h>
 #include <stdio.h>
-
+//luhn algorithm, checke sum 
 void decision_card(long number, int sum);
 
 void decision_card(long number, int sum)
