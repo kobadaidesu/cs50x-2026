@@ -35,9 +35,14 @@ int compute_score(string word)
     };
     for (int i = 0; word[i] != '\0'; i++)
     {
-        if (word[i] < 'A' && word[i] > 'Z')
-            break;
-        score += points[word[i] - 'A'];
+        if (isupper(word[i]))
+        {
+            score += points[word[i] - 'A'];
+        }
+        else if (islower(word[i]))
+        {
+            score += points[word[i] - 'a'];
+        }
     }
     return score;
 }
