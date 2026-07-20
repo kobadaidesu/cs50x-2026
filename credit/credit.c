@@ -12,5 +12,9 @@ int main(void)
         temp = temp / 10;
         length++;
     }
+    while (number > 0)
+    {
+        
+    }
     printf("Length: %i\n", length);
 }
