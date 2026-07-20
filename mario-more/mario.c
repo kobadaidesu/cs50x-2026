@@ -16,13 +16,13 @@ int main(void)
     for (int row = 1; row <= height; row++)
     {
         // 左側の空白
-        for (int space = 0; space < height; space++)
+        for (int space = height - 1; space > 0; space--)
         {
             printf(" ");
         }
 
         // 左側の#
-        for (int hash = 0; hash < height; hash++)
+        for (int hash = 0; hash < h; hash++)
         {
             printf("#");
         }
