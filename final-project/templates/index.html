@@ -71,21 +71,103 @@
         </div>
     </section>
 
-    <section class="mt-5">
-        <div class="card border-0 shadow-sm">
-            <div class="card-body p-4">
-                <h2 class="h4">
-                    最初の学習記録を追加しましょう
-                </h2>
+    <section class="row g-4 mt-3">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow-sm h-100">
+                <div
+                    class="card-header bg-white
+                           d-flex justify-content-between
+                           align-items-center py-3"
+                >
+                    <h2 class="h5 mb-0">
+                        最近の学習記録
+                    </h2>
 
-                <p class="text-secondary">
-                    学習内容、技術カテゴリ、学習時間、メモを記録できます。
-                </p>
+                    <a href="/history">
+                        すべて見る
+                    </a>
+                </div>
 
-                <a class="btn btn-primary" href="/add">
-                    学習記録を追加
-                </a>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>学習日</th>
+                                    <th>タイトル</th>
+                                    <th>カテゴリ</th>
+                                    <th class="text-end">時間</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                {% for log in recent_logs %}
+                                    <tr>
+                                        <td>{{ log.study_date }}</td>
+                                        <td>{{ log.title }}</td>
+                                        <td>
+                                            <span
+                                                class="badge text-bg-primary"
+                                            >
+                                                {{ log.category }}
+                                            </span>
+                                        </td>
+                                        <td class="text-end">
+                                            {{ log.minutes }}分
+                                        </td>
+                                    </tr>
+                                {% else %}
+                                    <tr>
+                                        <td
+                                            class="text-center py-5"
+                                            colspan="4"
+                                        >
+                                            まだ学習記録がありません。
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </div>
         </div>
+
+        <div class="col-lg-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-white py-3">
+                    <h2 class="h5 mb-0">
+                        カテゴリ別学習時間
+                    </h2>
+                </div>
+
+                <div class="card-body">
+                    {% for category in category_totals %}
+                        <div
+                            class="d-flex justify-content-between
+                                   border-bottom py-3"
+                        >
+                            <span>
+                                {{ category.category }}
+                            </span>
+
+                            <strong>
+                                {{ category.total_minutes }}分
+                            </strong>
+                        </div>
+                    {% else %}
+                        <p class="text-secondary">
+                            集計データはまだありません。
+                        </p>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="mt-4">
+        <a class="btn btn-primary" href="/add">
+            学習記録を追加
+        </a>
     </section>
 {% endblock %}
