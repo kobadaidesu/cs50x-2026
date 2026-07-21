@@ -14,48 +14,46 @@ int main(int argc, char *argv[])
         return 1;
     }
 
-    // Open the memory card file
+    // Open the memory card
     FILE *card = fopen(argv[1], "rb");
-
     if (card == NULL)
     {
         printf("Could not open %s.\n", argv[1]);
         return 1;
     }
 
-    // Store one 512-byte block
+    // Store one block from the memory card
     uint8_t buffer[BLOCK_SIZE];
 
-    // Store the currently open JPEG file
+    // Currently open JPEG file
     FILE *image = NULL;
 
-    // Count recovered JPEG files
+    // Number of recovered images
     int image_count = 0;
 
-    // Store filenames such as 000.jpg
+    // Filename such as 000.jpg
     char filename[8];
 
     // Read the memory card one block at a time
-    while (fread(buffer, 1, BLOCK_SIZE, card) == BLOCK_SIZE)
+    while (fread(buffer, sizeof(uint8_t), BLOCK_SIZE, card) == BLOCK_SIZE)
     {
-        // Check whether the block begins with a JPEG header
-        bool is_jpeg_header = buffer[0] == 0xff && buffer[1] == 0xd8 && buffer[2] == 0xff &&　
-                          　   (buffer[3] & 0xf0) == 0xe0;
+        // Check whether this block starts a JPEG
+        bool is_jpeg_header = buffer[0] == 0xff && buffer[1] == 0xd8 &&
+                              buffer[2] == 0xff && (buffer[3] & 0xf0) == 0xe0;
 
         if (is_jpeg_header)
         {
-            // Close the previous JPEG before starting a new one
+            // Close the previous JPEG
             if (image != NULL)
             {
                 fclose(image);
             }
 
-            // Create a filename such as 000.jpg or 001.jpg
+            // Create the next filename
             sprintf(filename, "%03i.jpg", image_count);
 
-            // Open a new JPEG file
+            // Open a new JPEG
             image = fopen(filename, "wb");
-
             if (image == NULL)
             {
                 fclose(card);
@@ -65,20 +63,20 @@ int main(int argc, char *argv[])
             image_count++;
         }
 
-        // Write blocks only after the first JPEG has been found
+        // Write the block after the first JPEG is found
         if (image != NULL)
         {
-            fwrite(buffer, 1, BLOCK_SIZE, image);
+            fwrite(buffer, sizeof(uint8_t), BLOCK_SIZE, image);
         }
     }
 
-    // Close the last JPEG file
+    // Close the final JPEG
     if (image != NULL)
     {
         fclose(image);
     }
 
-    // Close the memory card file
+    // Close the memory card
     fclose(card);
 
     return 0;
