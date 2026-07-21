@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+    <head>
+        <meta charset="utf-8">
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        >
+
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+            crossorigin="anonymous"
+        >
+        <link href="styles.css" rel="stylesheet">
+
+        <title>Daigo Portfolio | Skills</title>
+    </head>
+
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    Daigo Portfolio
+                </a>
+
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarMenu"
+                    aria-controls="navbarMenu"
+                    aria-expanded="false"
+                    aria-label="ナビゲーションを開く"
+                >
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarMenu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a class="nav-link" href="index.html">
+                                Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">
+                                About
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="projects.html">
+                                Projects
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a
+                                class="nav-link active"
+                                href="skills.html"
+                            >
+                                Skills
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <main class="container page-content">
+            <header class="page-header">
+                <p class="page-label">Technologies</p>
+                <h1>学習中の技術</h1>
+            </header>
+
+            <section>
+                <div class="table-responsive">
+                    <table class="table table-striped table-hover">
+                        <thead class="table-dark">
+                            <tr>
+                                <th scope="col">分野</th>
+                                <th scope="col">技術</th>
+                                <th scope="col">学習内容</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            <tr>
+                                <td>Programming</td>
+                                <td>Python / Go / C / Swift</td>
+                                <td>
+                                    文法、アルゴリズム、API開発
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Frontend</td>
+                                <td>HTML / CSS / JavaScript / React</td>
+                                <td>
+                                    Web画面とユーザー操作
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Backend</td>
+                                <td>FastAPI / REST API</td>
+                                <td>
+                                    サーバー処理と認証
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Database</td>
+                                <td>MySQL / PostgreSQL / SQLite</td>
+                                <td>
+                                    SQL、テーブル設計、CRUD
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>Cloud</td>
+                                <td>AWS / Docker / Terraform</td>
+                                <td>
+                                    インフラ構築とデプロイ
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="mt-5">
+                <h2 class="section-title">現在の重点分野</h2>
+
+                <div class="skill-item">
+                    <label for="backend-progress">
+                        Backend
+                    </label>
+
+                    <progress
+                        id="backend-progress"
+                        value="70"
+                        max="100"
+                    >
+                        70%
+                    </progress>
+                </div>
+
+                <div class="skill-item">
+                    <label for="cloud-progress">
+                        Cloud
+                    </label>
+
+                    <progress
+                        id="cloud-progress"
+                        value="60"
+                        max="100"
+                    >
+                        60%
+                    </progress>
+                </div>
+
+                <div class="skill-item">
+                    <label for="frontend-progress">
+                        Frontend
+                    </label>
+
+                    <progress
+                        id="frontend-progress"
+                        value="45"
+                        max="100"
+                    >
+                        45%
+                    </progress>
+                </div>
+            </section>
+
+            <section class="mt-5 text-center">
+                <button
+                    class="btn btn-dark"
+                    id="theme-button"
+                    type="button"
+                >
+                    ダークモードを切り替える
+                </button>
+            </section>
+        </main>
+
+        <footer>
+            <div class="container">
+                <small>
+                    &copy; 2026 Daigo Portfolio
+                </small>
+            </div>
+        </footer>
+
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+            crossorigin="anonymous"
+        ></script>
+        <script src="script.js"></script>
+    </body>
+</html>

@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+
+<html lang="ja">
+    <head>
+        <meta charset="utf-8">
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        >
+
+        <link
+            href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+            rel="stylesheet"
+            integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+            crossorigin="anonymous"
+        >
+        <link href="styles.css" rel="stylesheet">
+
+        <title>Daigo Portfolio | Home</title>
+    </head>
+
+    <body>
+        <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    Daigo Portfolio
+                </a>
+
+                <button
+                    class="navbar-toggler"
+                    type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarMenu"
+                    aria-controls="navbarMenu"
+                    aria-expanded="false"
+                    aria-label="ナビゲーションを開く"
+                >
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarMenu">
+                    <ul class="navbar-nav ms-auto">
+                        <li class="nav-item">
+                            <a
+                                class="nav-link active"
+                                href="index.html"
+                            >
+                                Home
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="about.html">
+                                About
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="projects.html">
+                                Projects
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="skills.html">
+                                Skills
+                            </a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <header class="hero">
+            <div class="container">
+                <p class="hero-label">Student Developer</p>
+
+                <h1>こんにちは、小林大悟です。</h1>
+
+                <p class="lead">
+                    バックエンド、クラウド、API開発を学んでいる
+                    IT学生です。
+                </p>
+
+                <div class="hero-actions">
+                    <a
+                        class="btn btn-primary btn-lg"
+                        href="projects.html"
+                    >
+                        制作物を見る
+                    </a>
+
+                    <button
+                        class="btn btn-outline-light btn-lg"
+                        id="greeting-button"
+                        type="button"
+                    >
+                        メッセージを表示
+                    </button>
+                </div>
+
+                <p id="greeting-message" aria-live="polite"></p>
+            </div>
+        </header>
+
+        <main class="container page-content">
+            <section>
+                <h2 class="section-title">現在学んでいること</h2>
+
+                <div class="row g-4">
+                    <div class="col-md-4">
+                        <article class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <h3 class="card-title">Backend</h3>
+
+                                <p class="card-text">
+                                    PythonやGoを使い、APIとデータベースを
+                                    組み合わせた開発を学んでいます。
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-md-4">
+                        <article class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <h3 class="card-title">Cloud</h3>
+
+                                <p class="card-text">
+                                    AWSやDockerを使い、アプリケーションを
+                                    公開・運用する方法を学んでいます。
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+
+                    <div class="col-md-4">
+                        <article class="card h-100 shadow-sm">
+                            <div class="card-body">
+                                <h3 class="card-title">Computer Science</h3>
+
+                                <p class="card-text">
+                                    CS50を通して、アルゴリズムやデータ構造、
+                                    Webの仕組みを学んでいます。
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mt-5">
+                <h2 class="section-title">このサイトについて</h2>
+
+                <p>
+                    このサイトは、HTML・CSS・JavaScriptとBootstrapを
+                    使用して作成したポートフォリオサイトです。
+                </p>
+
+                <p>
+                    各ページでは、自己紹介、制作物、学習中の技術を
+                    紹介しています。
+                </p>
+            </section>
+        </main>
+
+        <footer>
+            <div class="container">
+                <small>
+                    &copy; 2026 Daigo Portfolio
+                </small>
+            </div>
+        </footer>
+
+        <script
+            src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+            integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+            crossorigin="anonymous"
+        ></script>
+        <script src="script.js"></script>
+    </body>
+</html>
