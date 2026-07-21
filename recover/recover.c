@@ -38,9 +38,8 @@ int main(int argc, char *argv[])
     while (fread(buffer, sizeof(uint8_t), BLOCK_SIZE, card) == BLOCK_SIZE)
     {
         // Check whether this block starts a JPEG
-        bool is_jpeg_header = buffer[0] == 0xff && buffer[1] == 0xd8 &&
-                              buffer[2] == 0xff && (buffer[3] & 0xf0) == 0xe0;
-
+        bool is_jpeg_header = buffer[0] == 0xff && buffer[1] == 0xd8 && buffer[2] == 0xff &&
++                               (buffer[3] & 0xf0) == 0xe0;
         if (is_jpeg_header)
         {
             // Close the previous JPEG
