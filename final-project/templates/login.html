@@ -1,0 +1,61 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Log In
+{% endblock %}
+
+{% block main %}
+    <div class="auth-container">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-4 text-center">
+                    ログイン
+                </h1>
+
+                <form action="/login" method="post">
+                    <div class="mb-3">
+                        <label class="form-label" for="username">
+                            ユーザー名
+                        </label>
+
+                        <input
+                            autocomplete="off"
+                            autofocus
+                            class="form-control"
+                            id="username"
+                            name="username"
+                            required
+                            type="text"
+                        >
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label" for="password">
+                            パスワード
+                        </label>
+
+                        <input
+                            class="form-control"
+                            id="password"
+                            name="password"
+                            required
+                            type="password"
+                        >
+                    </div>
+
+                    <button class="btn btn-primary w-100" type="submit">
+                        ログイン
+                    </button>
+                </form>
+
+                <p class="mt-4 mb-0 text-center">
+                    アカウントを持っていませんか？
+
+                    <a href="/register">
+                        ユーザー登録
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+{% endblock %}

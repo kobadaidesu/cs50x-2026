@@ -1,0 +1,91 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Dashboard
+{% endblock %}
+
+{% block main %}
+    <header class="mb-5">
+        <p class="text-secondary mb-1">
+            Welcome back
+        </p>
+
+        <h1 class="display-6 fw-bold">
+            {{ username }}さんの学習ダッシュボード
+        </h1>
+    </header>
+
+    <section class="row g-4">
+        <div class="col-md-4">
+            <article class="card summary-card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-secondary">
+                        学習記録数
+                    </p>
+
+                    <p class="summary-number">
+                        {{ log_count }}
+                    </p>
+
+                    <p class="mb-0">
+                        件
+                    </p>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-4">
+            <article class="card summary-card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-secondary">
+                        合計学習時間
+                    </p>
+
+                    <p class="summary-number">
+                        {{ total_minutes }}
+                    </p>
+
+                    <p class="mb-0">
+                        分
+                    </p>
+                </div>
+            </article>
+        </div>
+
+        <div class="col-md-4">
+            <article class="card summary-card h-100 border-0 shadow-sm">
+                <div class="card-body">
+                    <p class="text-secondary">
+                        未完了の目標
+                    </p>
+
+                    <p class="summary-number">
+                        {{ active_goals }}
+                    </p>
+
+                    <p class="mb-0">
+                        件
+                    </p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <section class="mt-5">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h2 class="h4">
+                    最初の学習記録を追加しましょう
+                </h2>
+
+                <p class="text-secondary">
+                    学習内容、技術カテゴリ、学習時間、メモを記録できます。
+                </p>
+
+                <a class="btn btn-primary" href="/add">
+                    学習記録を追加
+                </a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

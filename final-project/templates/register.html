@@ -1,0 +1,81 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Register
+{% endblock %}
+
+{% block main %}
+    <div class="auth-container">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-4">
+                <h1 class="h3 mb-4 text-center">
+                    ユーザー登録
+                </h1>
+
+                <form action="/register" method="post">
+                    <div class="mb-3">
+                        <label class="form-label" for="username">
+                            ユーザー名
+                        </label>
+
+                        <input
+                            autocomplete="off"
+                            autofocus
+                            class="form-control"
+                            id="username"
+                            minlength="3"
+                            name="username"
+                            placeholder="3文字以上"
+                            required
+                            type="text"
+                        >
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label" for="password">
+                            パスワード
+                        </label>
+
+                        <input
+                            class="form-control"
+                            id="password"
+                            minlength="8"
+                            name="password"
+                            placeholder="8文字以上"
+                            required
+                            type="password"
+                        >
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label" for="confirmation">
+                            パスワード確認
+                        </label>
+
+                        <input
+                            class="form-control"
+                            id="confirmation"
+                            minlength="8"
+                            name="confirmation"
+                            placeholder="もう一度入力"
+                            required
+                            type="password"
+                        >
+                    </div>
+
+                    <button class="btn btn-primary w-100" type="submit">
+                        登録する
+                    </button>
+                </form>
+
+                <p class="mt-4 mb-0 text-center">
+                    すでにアカウントを持っていますか？
+
+                    <a href="/login">
+                        ログイン
+                    </a>
+                </p>
+            </div>
+        </div>
+    </div>
+{% endblock %}
