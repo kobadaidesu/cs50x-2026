@@ -1,7 +1,7 @@
 # DevLog
 
 #### Video Demo: YOUR_VIDEO_URL
-
+https://youtu.be/L51_xgp1o9w
 #### Description
 
 DevLog is a web application for students and developers who want to record,
