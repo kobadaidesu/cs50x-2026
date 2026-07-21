@@ -29,3 +29,21 @@ footer {
     background-color: white;
     color: #6c757d;
 }
+
+.page-heading {
+    margin-bottom: 2rem;
+}
+
+.notes-column {
+    max-width: 320px;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.card-header {
+    border-bottom: 1px solid #e9ecef;
+}
+
+.table th {
+    white-space: nowrap;
+}
