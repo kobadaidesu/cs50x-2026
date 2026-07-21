@@ -1,0 +1,63 @@
+HTML tags used:
+1. nav
+2. header
+3. main
+4. section
+5. article
+6. footer
+7. h1
+8. h2
+9. h3
+10. p
+11. a
+12. button
+13. ul
+14. li
+15. table
+16. thead
+17. tbody
+18. tr
+19. th
+20. td
+21. aside
+22. dl
+23. dt
+24. dd
+25. blockquote
+26. progress
+27. label
+28. small
+29. span
+30. div
+
+CSS selectors used:
+1. body
+2. .hero
+3. .hero h1
+4. .hero-label
+5. #greeting-message
+6. .page-content
+7. .page-header
+8. .section-title
+9. .project-card
+10. footer
+
+CSS properties used:
+1. background-color
+2. color
+3. font-family
+4. font-size
+5. font-weight
+6. margin
+7. padding
+8. display
+9. min-height
+10. border-radius
+11. transition
+12. transform
+
+JavaScript:
+JavaScript is used to display a time-dependent greeting when a button is clicked and to toggle dark mode on the Skills page.
+
+Bootstrap:
+Bootstrap is used for the responsive navigation bar, grid layout, cards, buttons, badges, and table styling.
