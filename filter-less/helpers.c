@@ -139,4 +139,4 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
                 round((double) blue_total / count);
         }
     }
-}tisi
+}
