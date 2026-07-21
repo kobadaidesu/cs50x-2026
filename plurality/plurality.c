@@ -19,81 +19,8 @@ candidate candidates[MAX];
 int candidate_count;
 
 // Function prototypes
-bool vote(string name)
-{
-    for (int i = 0; i < candidate_count; i++)
-    {
-        if (strcmp(candidates[i].name, name) == 0)
-        {
-            candidates[i].votes++;
-            return true;
-        }
-    }
-
-    return false;
-}
-
-
-
-// Update vote totals given a new vote
-bool vote(string name)
-{
-    for (int i = 0; i < candidate_count; i++)
-    {
-        if (strcmp(candidates[i].name, name) == 0)
-        {
-            candidates[i].votes++;
-            return true;
-        }
-    }
-
-    return false;
-}
-
-void print_winner(void)
-{
-    int max_votes = 0;
-
-    for (int i = 0; i < candidate_count; i++)
-    {
-        if (candidates[i].votes > max_votes)
-        {
-            max_votes = candidates[i].votes;
-        }
-    }
-
-    for (int i = 0; i < candidate_count; i++)
-    {
-        if (candidates[i].votes == max_votes)
-        {
-            printf("%s\n", candidates[i].name);
-        }
-    }
-}
-
-// Print the winner (or winners) of the election
-void print_winner(void)
-{
-    int max_votes = 0;
-
-    // 最大得票数を調べる
-    for (int i = 0; i < candidate_count; i++)
-    {
-        if (candidates[i].votes > max_votes)
-        {
-            max_votes = candidates[i].votes;
-        }
-    }
-
-    // 最大得票数と同じ候補者を全員表示する
-    for (int i = 0; i < candidate_count; i++)
-    {
-        if (candidates[i].votes == max_votes)
-        {
-            printf("%s\n", candidates[i].name);
-        }
-    }
-}
+bool vote(string name);
+void print_winner(void);
 
 int main(int argc, string argv[])
 {
@@ -106,11 +33,13 @@ int main(int argc, string argv[])
 
     // Populate array of candidates
     candidate_count = argc - 1;
+
     if (candidate_count > MAX)
     {
         printf("Maximum number of candidates is %i\n", MAX);
         return 2;
     }
+
     for (int i = 0; i < candidate_count; i++)
     {
         candidates[i].name = argv[i + 1];
@@ -133,4 +62,43 @@ int main(int argc, string argv[])
 
     // Display winner of election
     print_winner();
+}
+
+// Update vote totals given a new vote
+bool vote(string name)
+{
+    for (int i = 0; i < candidate_count; i++)
+    {
+        if (strcmp(candidates[i].name, name) == 0)
+        {
+            candidates[i].votes++;
+            return true;
+        }
+    }
+
+    return false;
+}
+
+// Print the winner (or winners) of the election
+void print_winner(void)
+{
+    int max_votes = 0;
+
+    // 最大得票数を調べる
+    for (int i = 0; i < candidate_count; i++)
+    {
+        if (candidates[i].votes > max_votes)
+        {
+            max_votes = candidates[i].votes;
+        }
+    }
+
+    // 最大得票数の候補者を全員表示する
+    for (int i = 0; i < candidate_count; i++)
+    {
+        if (candidates[i].votes == max_votes)
+        {
+            printf("%s\n", candidates[i].name);
+        }
+    }
 }
