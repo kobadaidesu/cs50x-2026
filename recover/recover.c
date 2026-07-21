@@ -1,4 +1,3 @@
-cat > recover.c <<'EOF'
 #include <stdbool.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -31,8 +30,7 @@ int main(int argc, char *argv[])
     // Read one 512-byte block at a time
     while (fread(buffer, sizeof(uint8_t), BLOCK_SIZE, card) == BLOCK_SIZE)
     {
-        bool first_three_bytes =
-            buffer[0] == 0xff && buffer[1] == 0xd8 && buffer[2] == 0xff;
+      bool first_three_bytes = buffer[0] == 0xff && buffer[1] == 0xd8 && buffer[2] == 0xff;
         bool fourth_byte = (buffer[3] & 0xf0) == 0xe0;
 
         // Start a new JPEG
@@ -70,4 +68,3 @@ int main(int argc, char *argv[])
     fclose(card);
     return 0;
 }
-EOF
