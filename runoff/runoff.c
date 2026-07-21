@@ -1,5 +1,6 @@
 #include <cs50.h>
 #include <stdio.h>
+#include <string.h>
 
 // Max voters and candidates
 #define MAX_VOTERS 100
@@ -42,11 +43,13 @@ int main(int argc, string argv[])
 
     // Populate array of candidates
     candidate_count = argc - 1;
+
     if (candidate_count > MAX_CANDIDATES)
     {
         printf("Maximum number of candidates is %i\n", MAX_CANDIDATES);
         return 2;
     }
+
     for (int i = 0; i < candidate_count; i++)
     {
         candidates[i].name = argv[i + 1];
@@ -55,6 +58,7 @@ int main(int argc, string argv[])
     }
 
     voter_count = get_int("Number of voters: ");
+
     if (voter_count > MAX_VOTERS)
     {
         printf("Maximum number of voters is %i\n", MAX_VOTERS);
@@ -64,7 +68,6 @@ int main(int argc, string argv[])
     // Keep querying for votes
     for (int i = 0; i < voter_count; i++)
     {
-
         // Query for each rank
         for (int j = 0; j < candidate_count; j++)
         {
@@ -89,6 +92,7 @@ int main(int argc, string argv[])
 
         // Check if election has been won
         bool won = print_winner();
+
         if (won)
         {
             break;
@@ -98,7 +102,7 @@ int main(int argc, string argv[])
         int min = find_min();
         bool tie = is_tie(min);
 
-        // If tie, everyone wins
+        // If tie, everyone remaining wins
         if (tie)
         {
             for (int i = 0; i < candidate_count; i++)
@@ -108,6 +112,7 @@ int main(int argc, string argv[])
                     printf("%s\n", candidates[i].name);
                 }
             }
+
             break;
         }
 
@@ -120,47 +125,100 @@ int main(int argc, string argv[])
             candidates[i].votes = 0;
         }
     }
+
     return 0;
 }
 
 // Record preference if vote is valid
 bool vote(int voter, int rank, string name)
 {
-    // TODO
+    for (int i = 0; i < candidate_count; i++)
+    {
+        if (strcmp(candidates[i].name, name) == 0)
+        {
+            preferences[voter][rank] = i;
+            return true;
+        }
+    }
+
     return false;
 }
 
 // Tabulate votes for non-eliminated candidates
 void tabulate(void)
 {
-    // TODO
-    return;
+    for (int voter = 0; voter < voter_count; voter++)
+    {
+        for (int rank = 0; rank < candidate_count; rank++)
+        {
+            int candidate_index = preferences[voter][rank];
+
+            if (!candidates[candidate_index].eliminated)
+            {
+                candidates[candidate_index].votes++;
+                break;
+            }
+        }
+    }
 }
 
 // Print the winner of the election, if there is one
 bool print_winner(void)
 {
-    // TODO
+    for (int i = 0; i < candidate_count; i++)
+    {
+        if (!candidates[i].eliminated &&
+            candidates[i].votes > voter_count / 2)
+        {
+            printf("%s\n", candidates[i].name);
+            return true;
+        }
+    }
+
     return false;
 }
 
 // Return the minimum number of votes any remaining candidate has
 int find_min(void)
 {
-    // TODO
-    return 0;
+    int min_votes = voter_count;
+
+    for (int i = 0; i < candidate_count; i++)
+    {
+        if (!candidates[i].eliminated &&
+            candidates[i].votes < min_votes)
+        {
+            min_votes = candidates[i].votes;
+        }
+    }
+
+    return min_votes;
 }
 
-// Return true if the election is tied between all candidates, false otherwise
+// Return true if the election is tied between all remaining candidates
 bool is_tie(int min)
 {
-    // TODO
-    return false;
+    for (int i = 0; i < candidate_count; i++)
+    {
+        if (!candidates[i].eliminated &&
+            candidates[i].votes != min)
+        {
+            return false;
+        }
+    }
+
+    return true;
 }
 
-// Eliminate the candidate (or candidates) in last place
+// Eliminate the candidate or candidates in last place
 void eliminate(int min)
 {
-    // TODO
-    return;
+    for (int i = 0; i < candidate_count; i++)
+    {
+        if (!candidates[i].eliminated &&
+            candidates[i].votes == min)
+        {
+            candidates[i].eliminated = true;
+        }
+    }
 }
