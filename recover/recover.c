@@ -39,14 +39,9 @@ int main(int argc, char *argv[])
     while (fread(buffer, 1, BLOCK_SIZE, card) == BLOCK_SIZE)
     {
         // JPEGの開始を表すバイト列か確認する
-        bool is_jpeg_header =
-            buffer[0] == 0xff &&
-            buffer[1] == 0xd8 &&
-            buffer[2] == 0xff &&
-            (buffer[3] & 0xf0) == 0xe0;
-
-        if (is_jpeg_header)
-        {
+        bool is_jpeg_header = buffer[0] == 0xff && buffer[1] == 0xd8 &&
++                               buffer[2] == 0xff &&　(buffer[3] & 0xf0) == 0xe0;
++         if (is_jpeg_header)
             // すでにJPEGを書き込んでいる場合は閉じる
             if (image != NULL)
             {
