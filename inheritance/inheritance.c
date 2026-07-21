@@ -1,5 +1,6 @@
 // Simulate genetic inheritance of blood type
 #define _DEFAULT_SOURCE
+
 #include <stdbool.h>
 #include <stdio.h>
 #include <stdlib.h>
@@ -18,7 +19,7 @@ const int INDENT_LENGTH = 4;
 person *create_family(int generations);
 void print_family(person *p, int generation);
 void free_family(person *p);
-char random_allele();
+char random_allele(void);
 
 int main(void)
 {
@@ -33,48 +34,66 @@ int main(void)
 
     // Free memory
     free_family(p);
+
+    return 0;
 }
 
 // Create a new individual with `generations`
 person *create_family(int generations)
 {
-    // TODO: Allocate memory for new person
+    // Allocate memory for a new person
+    person *p = malloc(sizeof(person));
+
+    if (p == NULL)
+    {
+        return NULL;
+    }
 
     // If there are still generations left to create
     if (generations > 1)
     {
-        // Create two new parents for current person by recursively calling create_family
-        person *parent0 = create_family(generations - 1);
-        person *parent1 = create_family(generations - 1);
+        // Create two parents recursively
+        p->parents[0] = create_family(generations - 1);
+        p->parents[1] = create_family(generations - 1);
 
-        // TODO: Set parent pointers for current person
-
-        // TODO: Randomly assign current person's alleles based on the alleles of their parents
+        // Inherit one allele from each parent
+        p->alleles[0] = p->parents[0]->alleles[random() % 2];
+        p->alleles[1] = p->parents[1]->alleles[random() % 2];
     }
 
     // If there are no generations left to create
     else
     {
-        // TODO: Set parent pointers to NULL
+        // Oldest generation has no known parents
+        p->parents[0] = NULL;
+        p->parents[1] = NULL;
 
-        // TODO: Randomly assign alleles
+        // Randomly assign both alleles
+        p->alleles[0] = random_allele();
+        p->alleles[1] = random_allele();
     }
 
-    // TODO: Return newly created person
-    return NULL;
+    return p;
 }
 
-// Free `p` and all ancestors of `p`.
+// Free `p` and all ancestors of `p`
 void free_family(person *p)
 {
-    // TODO: Handle base case
+    // Base case
+    if (p == NULL)
+    {
+        return;
+    }
 
-    // TODO: Free parents recursively
+    // Free both parent families recursively
+    free_family(p->parents[0]);
+    free_family(p->parents[1]);
 
-    // TODO: Free child
+    // Free the current person
+    free(p);
 }
 
-// Print each family member and their alleles.
+// Print each family member and their alleles
 void print_family(person *p, int generation)
 {
     // Handle base case
@@ -92,11 +111,13 @@ void print_family(person *p, int generation)
     // Print person
     if (generation == 0)
     {
-        printf("Child (Generation %i): blood type %c%c\n", generation, p->alleles[0], p->alleles[1]);
+        printf("Child (Generation %i): blood type %c%c\n",
+               generation, p->alleles[0], p->alleles[1]);
     }
     else if (generation == 1)
     {
-        printf("Parent (Generation %i): blood type %c%c\n", generation, p->alleles[0], p->alleles[1]);
+        printf("Parent (Generation %i): blood type %c%c\n",
+               generation, p->alleles[0], p->alleles[1]);
     }
     else
     {
@@ -104,7 +125,9 @@ void print_family(person *p, int generation)
         {
             printf("Great-");
         }
-        printf("Grandparent (Generation %i): blood type %c%c\n", generation, p->alleles[0], p->alleles[1]);
+
+        printf("Grandparent (Generation %i): blood type %c%c\n",
+               generation, p->alleles[0], p->alleles[1]);
     }
 
     // Print parents of current generation
@@ -112,10 +135,11 @@ void print_family(person *p, int generation)
     print_family(p->parents[1], generation + 1);
 }
 
-// Randomly chooses a blood type allele.
-char random_allele()
+// Randomly chooses a blood type allele
+char random_allele(void)
 {
     int r = random() % 3;
+
     if (r == 0)
     {
         return 'A';
