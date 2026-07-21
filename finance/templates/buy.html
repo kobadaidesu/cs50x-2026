@@ -1,0 +1,38 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Buy
+{% endblock %}
+
+{% block main %}
+    <h1 class="mb-4">Buy Stock</h1>
+
+    <form action="/buy" method="post">
+        <div class="mb-3">
+            <input
+                autocomplete="off"
+                autofocus
+                class="form-control mx-auto w-auto"
+                name="symbol"
+                placeholder="Stock symbol"
+                type="text"
+            >
+        </div>
+
+        <div class="mb-3">
+            <input
+                autocomplete="off"
+                class="form-control mx-auto w-auto"
+                min="1"
+                name="shares"
+                placeholder="Number of shares"
+                step="1"
+                type="number"
+            >
+        </div>
+
+        <button class="btn btn-primary" type="submit">
+            Buy
+        </button>
+    </form>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Sell
+{% endblock %}
+
+{% block main %}
+    <h1 class="mb-4">Sell Stock</h1>
+
+    <form action="/sell" method="post">
+        <div class="mb-3">
+            <select
+                autofocus
+                class="form-select mx-auto w-auto"
+                name="symbol"
+            >
+                <option disabled selected value="">
+                    Select symbol
+                </option>
+
+                {% for holding in holdings %}
+                    <option value="{{ holding.symbol }}">
+                        {{ holding.symbol }}
+                        — {{ holding.shares }} share(s)
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <input
+                autocomplete="off"
+                class="form-control mx-auto w-auto"
+                min="1"
+                name="shares"
+                placeholder="Number of shares"
+                step="1"
+                type="number"
+            >
+        </div>
+
+        <button class="btn btn-danger" type="submit">
+            Sell
+        </button>
+    </form>
+{% endblock %}

@@ -1,0 +1,59 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    History
+{% endblock %}
+
+{% block main %}
+    <h1 class="mb-4">Transaction History</h1>
+
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Type</th>
+                    <th>Symbol</th>
+                    <th class="text-end">Shares</th>
+                    <th class="text-end">Price</th>
+                    <th>Date and Time</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for transaction in transactions %}
+                    <tr>
+                        <td>
+                            {% if transaction.type == "BUY" %}
+                                <span class="badge text-bg-success">
+                                    BUY
+                                </span>
+                            {% else %}
+                                <span class="badge text-bg-danger">
+                                    SELL
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <td>{{ transaction.symbol }}</td>
+
+                        <td class="text-end">
+                            {{ transaction.shares | abs }}
+                        </td>
+
+                        <td class="text-end">
+                            {{ transaction.price | usd }}
+                        </td>
+
+                        <td>{{ transaction.transacted }}</td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5">
+                            No transactions yet.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+{% endblock %}

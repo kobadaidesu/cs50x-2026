@@ -1,0 +1,73 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Portfolio
+{% endblock %}
+
+{% block main %}
+    <h1 class="mb-4">Portfolio</h1>
+
+    <div class="table-responsive">
+        <table class="table table-striped align-middle">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Symbol</th>
+                    <th class="text-end">Shares</th>
+                    <th class="text-end">Current Price</th>
+                    <th class="text-end">Total Value</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for stock in portfolio %}
+                    <tr>
+                        <td>{{ stock.name }}</td>
+                        <td>{{ stock.symbol }}</td>
+                        <td class="text-end">
+                            {{ stock.shares }}
+                        </td>
+                        <td class="text-end">
+                            {{ stock.price | usd }}
+                        </td>
+                        <td class="text-end">
+                            {{ stock.total | usd }}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="5">
+                            You do not currently own any stocks.
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+
+            <tfoot>
+                <tr>
+                    <th colspan="4" class="text-end">
+                        Cash
+                    </th>
+                    <th class="text-end">
+                        {{ cash | usd }}
+                    </th>
+                </tr>
+
+                <tr>
+                    <th colspan="4" class="text-end">
+                        Grand Total
+                    </th>
+                    <th class="text-end">
+                        {{ grand_total | usd }}
+                    </th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <div class="mt-4">
+        <a class="btn btn-success" href="/add-cash">
+            Add Virtual Cash
+        </a>
+    </div>
+{% endblock %}
