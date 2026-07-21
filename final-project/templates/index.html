@@ -13,13 +13,17 @@
         <h1 class="display-6 fw-bold">
             {{ username }}さんの学習ダッシュボード
         </h1>
+
+        <p class="lead text-secondary">
+            学習記録と目標を一つの場所で管理できます。
+        </p>
     </header>
 
     <section class="row g-4">
         <div class="col-md-4">
             <article class="card summary-card h-100 border-0 shadow-sm">
                 <div class="card-body">
-                    <p class="text-secondary">
+                    <p class="text-secondary mb-2">
                         学習記録数
                     </p>
 
@@ -37,16 +41,12 @@
         <div class="col-md-4">
             <article class="card summary-card h-100 border-0 shadow-sm">
                 <div class="card-body">
-                    <p class="text-secondary">
+                    <p class="text-secondary mb-2">
                         合計学習時間
                     </p>
 
                     <p class="summary-number">
-                        {{ total_minutes }}
-                    </p>
-
-                    <p class="mb-0">
-                        分
+                        {{ total_minutes | duration }}
                     </p>
                 </div>
             </article>
@@ -55,7 +55,7 @@
         <div class="col-md-4">
             <article class="card summary-card h-100 border-0 shadow-sm">
                 <div class="card-body">
-                    <p class="text-secondary">
+                    <p class="text-secondary mb-2">
                         未完了の目標
                     </p>
 
@@ -75,9 +75,8 @@
         <div class="col-lg-8">
             <div class="card border-0 shadow-sm h-100">
                 <div
-                    class="card-header bg-white
-                           d-flex justify-content-between
-                           align-items-center py-3"
+                    class="card-header bg-white d-flex
+                           justify-content-between align-items-center py-3"
                 >
                     <h2 class="h5 mb-0">
                         最近の学習記録
@@ -103,8 +102,19 @@
                             <tbody>
                                 {% for log in recent_logs %}
                                     <tr>
-                                        <td>{{ log.study_date }}</td>
-                                        <td>{{ log.title }}</td>
+                                        <td class="text-nowrap">
+                                            {{ log.study_date }}
+                                        </td>
+
+                                        <td>
+                                            <a
+                                                class="record-link"
+                                                href="/edit/{{ log.id }}"
+                                            >
+                                                {{ log.title }}
+                                            </a>
+                                        </td>
+
                                         <td>
                                             <span
                                                 class="badge text-bg-primary"
@@ -112,8 +122,9 @@
                                                 {{ log.category }}
                                             </span>
                                         </td>
-                                        <td class="text-end">
-                                            {{ log.minutes }}分
+
+                                        <td class="text-end text-nowrap">
+                                            {{ log.minutes | duration }}
                                         </td>
                                     </tr>
                                 {% else %}
@@ -122,7 +133,16 @@
                                             class="text-center py-5"
                                             colspan="4"
                                         >
-                                            まだ学習記録がありません。
+                                            <p class="text-secondary">
+                                                まだ学習記録がありません。
+                                            </p>
+
+                                            <a
+                                                class="btn btn-primary"
+                                                href="/add"
+                                            >
+                                                最初の記録を追加
+                                            </a>
                                         </td>
                                     </tr>
                                 {% endfor %}
@@ -145,18 +165,18 @@
                     {% for category in category_totals %}
                         <div
                             class="d-flex justify-content-between
-                                   border-bottom py-3"
+                                   align-items-center border-bottom py-3"
                         >
                             <span>
                                 {{ category.category }}
                             </span>
 
                             <strong>
-                                {{ category.total_minutes }}分
+                                {{ category.total_minutes | duration }}
                             </strong>
                         </div>
                     {% else %}
-                        <p class="text-secondary">
+                        <p class="text-secondary mb-0">
                             集計データはまだありません。
                         </p>
                     {% endfor %}
@@ -165,9 +185,13 @@
         </div>
     </section>
 
-    <section class="mt-4">
+    <section class="quick-actions mt-4">
         <a class="btn btn-primary" href="/add">
             学習記録を追加
+        </a>
+
+        <a class="btn btn-outline-dark" href="/goals">
+            学習目標を管理
         </a>
     </section>
 {% endblock %}

@@ -15,8 +15,7 @@
         <link href="/static/styles.css" rel="stylesheet">
 
         <title>
-            DevLog |
-            {% block title %}{% endblock %}
+            DevLog | {% block title %}{% endblock %}
         </title>
     </head>
 
@@ -31,37 +30,65 @@
                     class="navbar-toggler"
                     type="button"
                     data-bs-toggle="collapse"
-                    data-bs-target="#navbarMenu"
-                    aria-controls="navbarMenu"
+                    data-bs-target="#navbar-menu"
+                    aria-controls="navbar-menu"
                     aria-expanded="false"
                     aria-label="ナビゲーションを開く"
                 >
                     <span class="navbar-toggler-icon"></span>
                 </button>
 
-                <div class="collapse navbar-collapse" id="navbarMenu">
+                <div
+                    class="collapse navbar-collapse"
+                    id="navbar-menu"
+                >
                     {% if session.get("user_id") %}
                         <ul class="navbar-nav me-auto">
                             <li class="nav-item">
-                                <a class="nav-link" href="/">
+                                <a
+                                    class="nav-link
+                                    {% if request.path == '/' %}
+                                        active
+                                    {% endif %}"
+                                    href="/"
+                                >
                                     Dashboard
                                 </a>
                             </li>
 
                             <li class="nav-item">
-                                <a class="nav-link" href="/add">
+                                <a
+                                    class="nav-link
+                                    {% if request.path == '/add' %}
+                                        active
+                                    {% endif %}"
+                                    href="/add"
+                                >
                                     Add Log
                                 </a>
                             </li>
 
                             <li class="nav-item">
-                                <a class="nav-link" href="/history">
+                                <a
+                                    class="nav-link
+                                    {% if request.path == '/history'
+                                        or request.path.startswith('/edit') %}
+                                        active
+                                    {% endif %}"
+                                    href="/history"
+                                >
                                     History
                                 </a>
                             </li>
 
                             <li class="nav-item">
-                                <a class="nav-link" href="/goals">
+                                <a
+                                    class="nav-link
+                                    {% if request.path.startswith('/goals') %}
+                                        active
+                                    {% endif %}"
+                                    href="/goals"
+                                >
                                     Goals
                                 </a>
                             </li>
@@ -77,13 +104,25 @@
                     {% else %}
                         <ul class="navbar-nav ms-auto">
                             <li class="nav-item">
-                                <a class="nav-link" href="/login">
+                                <a
+                                    class="nav-link
+                                    {% if request.path == '/login' %}
+                                        active
+                                    {% endif %}"
+                                    href="/login"
+                                >
                                     Log In
                                 </a>
                             </li>
 
                             <li class="nav-item">
-                                <a class="nav-link" href="/register">
+                                <a
+                                    class="nav-link
+                                    {% if request.path == '/register' %}
+                                        active
+                                    {% endif %}"
+                                    href="/register"
+                                >
                                     Register
                                 </a>
                             </li>
@@ -98,7 +137,8 @@
                 {% if messages %}
                     {% for category, message in messages %}
                         <div
-                            class="alert alert-{{ category }} alert-dismissible fade show"
+                            class="alert alert-{{ category }}
+                                   alert-dismissible fade show"
                             role="alert"
                         >
                             {{ message }}
@@ -117,7 +157,7 @@
             {% block main %}{% endblock %}
         </main>
 
-        <footer class="border-top py-4 text-center">
+        <footer class="site-footer border-top py-4 text-center">
             <small>
                 DevLog — CS50 Final Project
             </small>

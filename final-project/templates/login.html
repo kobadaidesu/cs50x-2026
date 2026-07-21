@@ -7,7 +7,11 @@
 {% block main %}
     <div class="auth-container">
         <div class="card border-0 shadow-sm">
-            <div class="card-body p-4">
+            <div class="card-body p-4 p-md-5">
+                <p class="text-secondary text-center mb-1">
+                    Welcome Back
+                </p>
+
                 <h1 class="h3 mb-4 text-center">
                     ログイン
                 </h1>
@@ -26,6 +30,7 @@
                             name="username"
                             required
                             type="text"
+                            value="{{ form_data.username }}"
                         >
                     </div>
 
@@ -43,7 +48,10 @@
                         >
                     </div>
 
-                    <button class="btn btn-primary w-100" type="submit">
+                    <button
+                        class="btn btn-primary w-100"
+                        type="submit"
+                    >
                         ログイン
                     </button>
                 </form>

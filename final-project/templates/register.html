@@ -7,7 +7,11 @@
 {% block main %}
     <div class="auth-container">
         <div class="card border-0 shadow-sm">
-            <div class="card-body p-4">
+            <div class="card-body p-4 p-md-5">
+                <p class="text-secondary text-center mb-1">
+                    Create Account
+                </p>
+
                 <h1 class="h3 mb-4 text-center">
                     ユーザー登録
                 </h1>
@@ -23,11 +27,13 @@
                             autofocus
                             class="form-control"
                             id="username"
+                            maxlength="30"
                             minlength="3"
                             name="username"
-                            placeholder="3文字以上"
+                            placeholder="3〜30文字"
                             required
                             type="text"
+                            value="{{ form_data.username }}"
                         >
                     </div>
 
@@ -57,13 +63,16 @@
                             id="confirmation"
                             minlength="8"
                             name="confirmation"
-                            placeholder="もう一度入力"
+                            placeholder="同じパスワードを入力"
                             required
                             type="password"
                         >
                     </div>
 
-                    <button class="btn btn-primary w-100" type="submit">
+                    <button
+                        class="btn btn-primary w-100"
+                        type="submit"
+                    >
                         登録する
                     </button>
                 </form>
