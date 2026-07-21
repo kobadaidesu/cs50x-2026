@@ -1,43 +1,62 @@
+:root {
+    --background-color: #f5f7fb;
+    --card-radius: 1rem;
+    --primary-dark: #111827;
+}
+
 body {
-    background-color: #f5f7fb;
+    background-color: var(--background-color);
     color: #212529;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.7;
     min-height: 100vh;
+}
+
+main {
+    flex: 1;
 }
 
 .auth-container {
     margin-left: auto;
     margin-right: auto;
-    max-width: 460px;
-}
-
-.summary-card {
-    border-radius: 1rem;
-}
-
-.summary-number {
-    font-size: 3rem;
-    font-weight: 800;
-    line-height: 1;
-    margin-bottom: 0.5rem;
+    max-width: 470px;
 }
 
 .card {
-    border-radius: 1rem;
+    border-radius: var(--card-radius);
 }
 
-footer {
-    background-color: white;
-    color: #6c757d;
+.summary-card {
+    overflow: hidden;
+    position: relative;
+}
+
+.summary-card::before {
+    background-color: #0d6efd;
+    content: "";
+    height: 5px;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+}
+
+.summary-number {
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
 }
 
 .page-heading {
     margin-bottom: 2rem;
 }
 
-.notes-column {
-    max-width: 320px;
-    white-space: pre-wrap;
-    word-break: break-word;
+.quick-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
 }
 
 .card-header {
@@ -46,4 +65,89 @@ footer {
 
 .table th {
     white-space: nowrap;
+}
+
+.notes-column {
+    max-width: 340px;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+.record-link {
+    color: #212529;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.record-link:hover {
+    color: #0d6efd;
+    text-decoration: underline;
+}
+
+.goal-card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.goal-card:hover {
+    transform: translateY(-4px);
+}
+
+.completed-goal {
+    background-color: #f1f8f4;
+}
+
+.completed-goal .goal-title {
+    color: #6c757d;
+    text-decoration: line-through;
+}
+
+.goal-details {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.goal-details div {
+    background-color: #f8f9fa;
+    border-radius: 0.75rem;
+    padding: 1rem;
+}
+
+.goal-details dt {
+    color: #6c757d;
+    font-size: 0.85rem;
+    margin-bottom: 0.25rem;
+}
+
+.goal-details dd {
+    font-weight: 700;
+    margin-bottom: 0;
+}
+
+.site-footer {
+    background-color: white;
+    color: #6c757d;
+}
+
+textarea {
+    resize: vertical;
+}
+
+@media (max-width: 767px) {
+    main.container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .summary-number {
+        font-size: 2.2rem;
+    }
+
+    .goal-details {
+        grid-template-columns: 1fr;
+    }
+
+    .notes-column {
+        max-width: 220px;
+    }
 }

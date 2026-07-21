@@ -1,0 +1,231 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Goals
+{% endblock %}
+
+{% block main %}
+    <div class="page-heading">
+        <p class="text-secondary mb-1">
+            Study Goals
+        </p>
+
+        <h1 class="fw-bold">
+            学習目標
+        </h1>
+
+        <p class="text-secondary">
+            学習時間の目標を設定し、達成状況を管理します。
+        </p>
+    </div>
+
+    <section class="card border-0 shadow-sm mb-5">
+        <div class="card-body p-4">
+            <h2 class="h4 mb-4">
+                新しい目標を追加
+            </h2>
+
+            <form action="/goals" method="post">
+                <div class="row align-items-end">
+                    <div class="col-lg-5 mb-3">
+                        <label class="form-label" for="goal-title">
+                            目標タイトル
+                        </label>
+
+                        <input
+                            autofocus
+                            class="form-control"
+                            id="goal-title"
+                            maxlength="100"
+                            name="title"
+                            placeholder="例：AWSを10時間勉強する"
+                            required
+                            type="text"
+                            value="{{ form_data.title }}"
+                        >
+                    </div>
+
+                    <div class="col-lg-3 mb-3">
+                        <label
+                            class="form-label"
+                            for="target-minutes"
+                        >
+                            目標時間（分）
+                        </label>
+
+                        <input
+                            class="form-control"
+                            id="target-minutes"
+                            min="1"
+                            name="target_minutes"
+                            placeholder="600"
+                            required
+                            step="1"
+                            type="number"
+                            value="{{ form_data.target_minutes }}"
+                        >
+                    </div>
+
+                    <div class="col-lg-3 mb-3">
+                        <label class="form-label" for="deadline">
+                            期限（任意）
+                        </label>
+
+                        <input
+                            class="form-control"
+                            id="deadline"
+                            name="deadline"
+                            type="date"
+                            value="{{ form_data.deadline }}"
+                        >
+                    </div>
+
+                    <div class="col-lg-1 mb-3">
+                        <button
+                            class="btn btn-primary w-100"
+                            type="submit"
+                        >
+                            追加
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section class="row g-4 mb-4">
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-secondary mb-2">
+                        目標数
+                    </p>
+
+                    <p class="h2 fw-bold mb-0">
+                        {{ goals | length }}件
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                    <p class="text-secondary mb-2">
+                        完了済み
+                    </p>
+
+                    <p class="h2 fw-bold mb-0">
+                        {{ completed_count }}件
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="row g-4">
+        {% for goal in goals %}
+            <div class="col-lg-6">
+                <article
+                    class="card goal-card h-100 border-0 shadow-sm
+                    {% if goal.is_completed %}
+                        completed-goal
+                    {% endif %}"
+                >
+                    <div class="card-body p-4">
+                        <div
+                            class="d-flex justify-content-between
+                                   align-items-start gap-3"
+                        >
+                            <div>
+                                {% if goal.is_completed %}
+                                    <span
+                                        class="badge text-bg-success mb-3"
+                                    >
+                                        完了
+                                    </span>
+                                {% else %}
+                                    <span
+                                        class="badge text-bg-warning mb-3"
+                                    >
+                                        進行中
+                                    </span>
+                                {% endif %}
+
+                                <h2 class="h4 goal-title">
+                                    {{ goal.title }}
+                                </h2>
+                            </div>
+
+                            <form
+                                action="/goals/{{ goal.id }}/delete"
+                                data-confirm="この学習目標を削除しますか？"
+                                method="post"
+                            >
+                                <button
+                                    class="btn btn-sm
+                                           btn-outline-danger"
+                                    type="submit"
+                                >
+                                    削除
+                                </button>
+                            </form>
+                        </div>
+
+                        <dl class="goal-details mt-4">
+                            <div>
+                                <dt>目標時間</dt>
+                                <dd>
+                                    {{ goal.target_minutes | duration }}
+                                </dd>
+                            </div>
+
+                            <div>
+                                <dt>期限</dt>
+                                <dd>
+                                    {% if goal.deadline %}
+                                        {{ goal.deadline }}
+                                    {% else %}
+                                        設定なし
+                                    {% endif %}
+                                </dd>
+                            </div>
+                        </dl>
+
+                        <form
+                            action="/goals/{{ goal.id }}/toggle"
+                            method="post"
+                        >
+                            {% if goal.is_completed %}
+                                <button
+                                    class="btn btn-outline-secondary"
+                                    type="submit"
+                                >
+                                    未完了に戻す
+                                </button>
+                            {% else %}
+                                <button
+                                    class="btn btn-success"
+                                    type="submit"
+                                >
+                                    完了にする
+                                </button>
+                            {% endif %}
+                        </form>
+                    </div>
+                </article>
+            </div>
+        {% else %}
+            <div class="col-12">
+                <div
+                    class="card border-0 shadow-sm
+                           text-center p-5"
+                >
+                    <p class="text-secondary mb-0">
+                        学習目標はまだありません。
+                    </p>
+                </div>
+            </div>
+        {% endfor %}
+    </section>
+{% endblock %}
