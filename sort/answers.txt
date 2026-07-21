@@ -1,11 +1,11 @@
-sort1 uses: TODO
+sort1 uses: Bubble Sort
 
-How do you know?: TODO
+How do you know?: It was much faster on already sorted input than on random or reversed input. Bubble sort can stop early when no swaps are needed.
 
-sort2 uses: TODO
+sort2 uses: Selection Sort
 
-How do you know?: TODO
+How do you know?: It took roughly the same amount of time for sorted, random, and reversed input. Selection sort always searches the remaining elements for the minimum, even when the input is already sorted.
 
-sort3 uses: TODO
+sort3 uses: Merge Sort
 
-How do you know?: TODO
+How do you know?: It was significantly faster than the other two algorithms on large inputs, and its running time was similar for sorted, random, and reversed input. Merge sort runs in O(n log n).
