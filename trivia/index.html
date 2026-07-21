@@ -2,29 +2,141 @@
 
 <html lang="en">
     <head>
-        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap" rel="stylesheet">
+        <meta charset="utf-8">
+        <meta
+            name="viewport"
+            content="width=device-width, initial-scale=1"
+        >
+
+        <link
+            href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500&display=swap"
+            rel="stylesheet"
+        >
         <link href="styles.css" rel="stylesheet">
+
         <title>Trivia!</title>
+
         <script>
-            // TODO: Add code to check answers to questions
+            document.addEventListener("DOMContentLoaded", function () {
+                const correctButton = document.querySelector(".correct");
+                const incorrectButtons =
+                    document.querySelectorAll(".incorrect");
+                const multipleFeedback =
+                    document.querySelector("#multiple-feedback");
+
+                correctButton.addEventListener("click", function () {
+                    resetMultipleChoice();
+
+                    correctButton.style.backgroundColor = "green";
+                    correctButton.style.color = "white";
+                    multipleFeedback.textContent = "Correct!";
+                });
+
+                incorrectButtons.forEach(function (button) {
+                    button.addEventListener("click", function () {
+                        resetMultipleChoice();
+
+                        button.style.backgroundColor = "red";
+                        button.style.color = "white";
+                        multipleFeedback.textContent = "Incorrect";
+                    });
+                });
+
+                const answerInput =
+                    document.querySelector("#answer");
+                const checkButton =
+                    document.querySelector("#check");
+                const freeFeedback =
+                    document.querySelector("#free-feedback");
+
+                checkButton.addEventListener(
+                    "click",
+                    checkFreeResponse
+                );
+
+                answerInput.addEventListener(
+                    "keydown",
+                    function (event) {
+                        if (event.key === "Enter") {
+                            checkFreeResponse();
+                        }
+                    }
+                );
+
+                function checkFreeResponse() {
+                    const answer =
+                        answerInput.value.trim().toLowerCase();
+
+                    if (answer === "tokyo") {
+                        answerInput.style.backgroundColor = "green";
+                        answerInput.style.color = "white";
+                        freeFeedback.textContent = "Correct!";
+                    }
+                    else {
+                        answerInput.style.backgroundColor = "red";
+                        answerInput.style.color = "white";
+                        freeFeedback.textContent = "Incorrect";
+                    }
+                }
+
+                function resetMultipleChoice() {
+                    const buttons =
+                        document.querySelectorAll(
+                            "#multiple-choice button"
+                        );
+
+                    buttons.forEach(function (button) {
+                        button.style.backgroundColor = "";
+                        button.style.color = "";
+                    });
+                }
+            });
         </script>
     </head>
+
     <body>
         <div class="header">
             <h1>Trivia!</h1>
         </div>
 
         <div class="container">
-            <div class="section">
-                <h2>Part 1: Multiple Choice </h2>
+            <div class="section" id="multiple-choice">
+                <h2>Part 1: Multiple Choice</h2>
                 <hr>
-                <!-- TODO: Add multiple choice question here -->
+
+                <h3>
+                    Which programming language was created
+                    by Guido van Rossum?
+                </h3>
+
+                <button class="incorrect">C</button>
+                <button class="correct">Python</button>
+                <button class="incorrect">Java</button>
+                <button class="incorrect">Swift</button>
+
+                <p id="multiple-feedback"></p>
             </div>
 
             <div class="section">
                 <h2>Part 2: Free Response</h2>
                 <hr>
-                <!-- TODO: Add free response question here -->
+
+                <h3>
+                    What is the capital city of Japan?
+                </h3>
+
+                <input
+                    id="answer"
+                    type="text"
+                    autocomplete="off"
+                    placeholder="Enter your answer"
+                >
+
+                <button id="check">
+                    Check Answer
+                </button>
+
+                <p id="free-feedback"></p>
             </div>
         </div>
     </body>

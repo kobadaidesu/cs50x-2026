@@ -1,6 +1,7 @@
 body {
     background-color: #fff;
     color: #212529;
+    font-family: "Montserrat", sans-serif;
     font-size: 1rem;
     font-weight: 400;
     line-height: 1.5;
@@ -13,6 +14,7 @@ body {
     margin-right: auto;
     padding-left: 15px;
     padding-right: 15px;
+    width: 90%;
 }
 
 .header {
@@ -24,39 +26,48 @@ body {
 }
 
 .section {
-    padding: 0.5rem 2rem 1rem 2rem;
+    padding: 0.5rem 2rem 1rem;
 }
 
 .section:hover {
     background-color: #f5f5f5;
-    transition: color 2s ease-in-out, background-color 0.15s ease-in-out;
+    transition: background-color 0.2s ease-in-out;
 }
 
 h1 {
-    font-family: 'Montserrat', sans-serif;
+    font-family: "Montserrat", sans-serif;
     font-size: 48px;
 }
 
-button, input[type="submit"] {
+button,
+input[type="submit"] {
     background-color: #d9edff;
     border: 1px solid transparent;
     border-radius: 0.25rem;
     font-size: 0.95rem;
-    font-weight: 400;
     line-height: 1.5;
-    padding: 0.375rem 0.75rem;
+    margin: 0.2rem;
+    padding: 0.5rem 0.75rem;
     text-align: center;
-    transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
     vertical-align: middle;
 }
 
-
-input[type="text"] {
-    line-height: 1.8;
-    width: 25%;
+button:hover {
+    cursor: pointer;
+    filter: brightness(0.95);
 }
 
-input[type="text"]:hover {
-    background-color: #f5f5f5;
-    transition: color 2s ease-in-out, background-color 0.15s ease-in-out;
+input[type="text"] {
+    border: 1px solid #6c757d;
+    border-radius: 0.25rem;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    padding: 0.5rem 0.75rem;
+    width: 250px;
+}
+
+#multiple-feedback,
+#free-feedback {
+    font-weight: bold;
+    min-height: 1.5rem;
 }
