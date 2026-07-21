@@ -1,0 +1,31 @@
+body {
+    background-color: #f5f7fb;
+    color: #212529;
+    min-height: 100vh;
+}
+
+.auth-container {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 460px;
+}
+
+.summary-card {
+    border-radius: 1rem;
+}
+
+.summary-number {
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+}
+
+.card {
+    border-radius: 1rem;
+}
+
+footer {
+    background-color: white;
+    color: #6c757d;
+}
