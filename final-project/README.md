@@ -130,3 +130,24 @@ Install the dependencies:
 
 ```bash
 pip install -r requirements.txt
+
+Create the database for a new installation:
+
+sqlite3 devlog.db < schema.sql
+
+Start the Flask development server:
+
+flask run
+
+Open the URL displayed in the terminal, register an account, and begin adding
+study records.
+
+AI Use Disclosure
+
+Generative AI was used as a planning and coding assistant during development.
+It helped propose project structure, explain Flask and SQL concepts, and review
+draft code. I reviewed, tested, modified, and studied the generated suggestions
+and can explain the application's routes, database tables, validation, and user
+interface.
+
+
