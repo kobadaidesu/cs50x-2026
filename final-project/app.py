@@ -300,7 +300,7 @@ def add():
             return redirect("/history")
 
     return render_template(
-        "add.html",
+        "form.html",
         categories=CATEGORIES,
         form_data=form_data,
     )
@@ -429,7 +429,7 @@ def edit(log_id):
         log = submitted_log
 
     return render_template(
-        "edit.html",
+        "form.html",
         log=log,
         categories=CATEGORIES,
     )

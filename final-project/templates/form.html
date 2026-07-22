@@ -1,39 +1,39 @@
 {% extends "layout.html" %}
 
 {% block title %}
-    Add Log
+    {% if log %}Edit Log{% else %}Add Log{% endif %}
 {% endblock %}
 
 {% block main %}
     <div class="page-heading">
         <p class="text-secondary mb-1">
-            New Study Log
+            {% if log %}Edit Study Log{% else %}New Study Log{% endif %}
         </p>
 
         <h1 class="fw-bold">
-            学習記録を追加
+            {% if log %}学習記録を編集{% else %}学習記録を追加{% endif %}
         </h1>
     </div>
 
     <div class="card border-0 shadow-sm">
         <div class="card-body p-4">
-            <form action="/add" method="post">
+            <form action="{% if log %}/edit/{{ log.id }}{% else %}/add{% endif %}" method="post">
                 <div class="mb-3">
                     <label class="form-label" for="title">
                         学習タイトル
                     </label>
 
                     <input
-                        autocomplete="off"
+                        {% if not log %}autocomplete="off"{% endif %}
                         autofocus
                         class="form-control"
                         id="title"
                         maxlength="100"
                         name="title"
-                        placeholder="例：Flaskのフォーム処理"
+                        {% if not log %}placeholder="例：Flaskのフォーム処理"{% endif %}
                         required
                         type="text"
-                        value="{{ form_data.title }}"
+                        value="{{ log.title if log else form_data.title }}"
                     >
                 </div>
 
@@ -49,14 +49,16 @@
                             name="category"
                             required
                         >
-                            <option disabled value="">
-                                選択してください
-                            </option>
+                            {% if not log %}
+                                <option disabled value="">
+                                    選択してください
+                                </option>
+                            {% endif %}
 
                             {% for category in categories %}
                                 <option
                                     value="{{ category }}"
-                                    {% if category == form_data.category %}
+                                    {% if category == (log.category if log else form_data.category) %}
                                         selected
                                     {% endif %}
                                 >
@@ -77,11 +79,11 @@
                             max="1440"
                             min="1"
                             name="minutes"
-                            placeholder="90"
+                            {% if not log %}placeholder="90"{% endif %}
                             required
                             step="1"
                             type="number"
-                            value="{{ form_data.minutes }}"
+                            value="{{ log.minutes if log else form_data.minutes }}"
                         >
                     </div>
 
@@ -96,7 +98,7 @@
                             name="study_date"
                             required
                             type="date"
-                            value="{{ form_data.study_date }}"
+                            value="{{ log.study_date if log else form_data.study_date }}"
                         >
                     </div>
                 </div>
@@ -112,9 +114,9 @@
                         id="notes"
                         maxlength="1000"
                         name="notes"
-                        placeholder="理解したこと、詰まったこと、次にやることなど"
+                        {% if not log %}placeholder="理解したこと、詰まったこと、次にやることなど"{% endif %}
                         rows="7"
-                    >{{ form_data.notes }}</textarea>
+                    >{% if log %}{{ log.notes or "" }}{% else %}{{ form_data.notes }}{% endif %}</textarea>
 
                     <div class="form-text text-end">
                         <span id="notes-counter">0</span>/1000
@@ -123,10 +125,13 @@
 
                 <div class="d-flex flex-wrap gap-2">
                     <button class="btn btn-primary" type="submit">
-                        保存する
+                        {% if log %}変更を保存{% else %}保存する{% endif %}
                     </button>
 
-                    <a class="btn btn-outline-secondary" href="/">
+                    <a
+                        class="btn btn-outline-secondary"
+                        href="{% if log %}/history{% else %}/{% endif %}"
+                    >
                         キャンセル
                     </a>
                 </div>

@@ -282,7 +282,7 @@ def quote():
         if stock is None:
             return apology("invalid symbol")
 
-        return render_template("quoted.html", stock=stock)
+        return render_template("quote.html", stock=stock)
 
     return render_template("quote.html")
 
