@@ -56,8 +56,13 @@ CSS properties used:
 11. transition
 12. transform
 
+Structure:
+The site is a single page (index.html). The navigation bar links to
+in-page sections (#home, #about, #projects, #skills) using anchor links.
+
 JavaScript:
-JavaScript is used to display a time-dependent greeting when a button is clicked and to toggle dark mode on the Skills page.
+JavaScript is used to display a time-dependent greeting when a button is clicked and to toggle dark mode in the Skills section.
 
 Bootstrap:
-Bootstrap is used for the responsive navigation bar, grid layout, cards, buttons, badges, and table styling.
+Bootstrap is used for the responsive navigation bar (with sticky positioning
+and scrollspy), grid layout, cards, buttons, badges, and table styling.

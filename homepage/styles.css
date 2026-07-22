@@ -1,9 +1,20 @@
+html {
+    scroll-behavior: smooth;
+}
+
 body {
     background-color: #f4f6f9;
     color: #212529;
     font-family: Arial, Helvetica, sans-serif;
     line-height: 1.7;
     min-height: 100vh;
+}
+
+/* sticky navbar が見出しを隠さないようにオフセットを確保する */
+:target,
+section[id],
+header[id] {
+    scroll-margin-top: 4.5rem;
 }
 
 .hero {
